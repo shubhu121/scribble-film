@@ -13,6 +13,8 @@ Start a thread on a Linux [cloud machine](https://docs.capy.ai/machines) with ro
 3. Submit once. Use `getGeneration` to inspect state; don't retry a slow submission. On `submit_ambiguous`, use `listGenerations` and match model, exact prompt, time and parameters to your private ledger. Check the output visually too. Never assume the newest job is yours or reuse an unverified result. If ownership is unclear, stop and reconcile.
 4. On “balance too low”, stop paid work even if credit shows. Check billing and permissions, continue locally if possible. Report list-price total separately from any change in a shared balance. Keep prompts, settings, local filenames and quotes, not signed URLs or service identifiers, in public materials.
 
+Some MCP clients return an object. Others return **lines of text**: a media URL followed by JSON, or the same JSON twice. Don't print the raw response or submit again because parsing failed. For text, split into lines, parse only complete JSON objects, and deduplicate identical results. When collecting a known job, match its request ID and model before using the media field. A bare URL isn't proof of ownership.
+
 ## Night Run notes · USD, 24 December 2026
 
 | Model | Work | List estimate |
