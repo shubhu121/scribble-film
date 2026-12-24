@@ -1,10 +1,10 @@
 """Render a trusted scene module, with a 60 Hz camera and held pen drawings."""
 
 import argparse
-from pathlib import Path
 import runpy
 import subprocess
 import sys
+from pathlib import Path
 
 import cv2
 import numpy as np

@@ -1,13 +1,14 @@
 """Edit authorised recordings and mux a packet-aligned AAC loop."""
 
 import argparse
-from fractions import Fraction
 import json
-from pathlib import Path
 import subprocess
 import tempfile
+from fractions import Fraction
+from pathlib import Path
 
 import numpy as np
+
 from check import probe
 
 RATE = 48000

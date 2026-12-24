@@ -1,6 +1,8 @@
 """The hand: a pen with mass chases a moving target, so corners round, overshoot and loop."""
 
-import numpy as np, numba as nb, skia
+import numba as nb
+import numpy as np
+import skia
 
 
 def resample(p, n=28):

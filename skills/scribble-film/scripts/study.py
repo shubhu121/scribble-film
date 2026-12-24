@@ -1,6 +1,7 @@
 """An offline gesture test. Replace the orbit, marks and blank paint."""
 
 import numpy as np
+
 from pen import ink, lift
 
 SIZE = (960, 720)

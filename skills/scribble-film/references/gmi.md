@@ -18,11 +18,11 @@ Start a thread on a Linux [cloud machine](https://docs.capy.ai/machines) with ro
 | Model | Work | List estimate |
 |---|---|---:|
 | `gemini-nano-banana-3` | 4K oil layers, edits, marks | $0.121/image |
-| `dreamina-seedance-2-6-261215` | motion studies and a hoof recording | $1.2204/5 s |
-| `seedance-2-0-260128` | motion studies and a wing/water recording | $0.76/5 s |
+| `dreamina-seedance-2-6-261215` | horse and crane motion studies; hoof recording | $1.2204/5 s |
+| `seedance-2-0-260128` | humpback motion study; wing/water recording | $0.76/5 s |
 | `minimax-music-3.0` | one instrumental take, WAV, `sample_rate: "44100"` | $0.15/take |
 
-Video quotes above are for `{"duration":5,"resolution":"720p","ratio":"16:9","generate_audio":false}`. The original recording jobs used audio on, 5 and 8 seconds respectively. The historical production tally was ~$7.10 including rejects: $4.15 and $1.33 for 17 and 19 seconds of video, $1.33 for 11 paint jobs, $0.14 for two unused `gpt-image-2.6-sunburst-generate` tests, $0.15 for music. The older Seedance tally used the $0.07/s base rate; the parameter-specific quote differs. Don't treat this tally as a bill or budget guarantee.
+Video quotes above are for `{"duration":5,"resolution":"720p","ratio":"16:9","generate_audio":false}`. The three original plates each ran about 6 seconds at 1280 × 720, 24 fps. The recording jobs used audio on, 5 and 8 seconds respectively. The historical production tally was ~$7.10 including rejects: $4.15 and $1.33 for 17 and 19 seconds of video, $1.33 for 11 paint jobs, $0.14 for two unused `gpt-image-2.6-sunburst-generate` tests, $0.15 for music. The older Seedance tally used the $0.07/s base rate; the parameter-specific quote differs. Don't treat this tally as a bill or budget guarantee.
 
 ## Paint one journey
 

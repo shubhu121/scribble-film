@@ -1,4 +1,5 @@
-import cv2, numpy as np
+import cv2
+import numpy as np
 
 W, H = 1920, 1440
 

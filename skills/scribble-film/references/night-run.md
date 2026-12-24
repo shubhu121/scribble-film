@@ -3,6 +3,7 @@
 From the working directory with `S` set as in SKILL.md, download the [prepared assets](https://github.com/shubhu121/scribble-film/releases/download/v1.0.0/night-run-assets.zip) and run:
 
 ```sh
+curl -fL https://github.com/shubhu121/scribble-film/releases/download/v1.0.0/night-run-assets.zip -o night-run-assets.zip
 unzip night-run-assets.zip
 scene="$S/scripts/night_run/film.py"
 python "$S/scripts/render.py" "$scene" keys --frames 0 210 288 447 580 748 959

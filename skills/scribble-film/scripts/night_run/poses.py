@@ -4,6 +4,8 @@ A part is a pair of edge curves (A,B), N points each, root first. Local units, y
 import numpy as np
 from scipy.interpolate import CubicSpline
 
+from pen import resample
+
 N = 28
 K = [
     "ear",
@@ -153,13 +155,6 @@ def _rot(p, c, a, s=1.0):
     return c + np.stack(
         [d[..., 0] * ca - d[..., 1] * sa, d[..., 0] * sa + d[..., 1] * ca], -1
     )
-
-
-def resample(p, n=N):
-    p = np.asarray(p, float)
-    d = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]
-    u = np.linspace(0, d[-1], n)
-    return np.stack([np.interp(u, d, p[:, 0]), np.interp(u, d, p[:, 1])], -1)
 
 
 def smooth(p, n=N, k=3):

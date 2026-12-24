@@ -1,9 +1,9 @@
 """Gesture grammar: how each part is scribbled, and what each animal needs to be recognised."""
 
 import numpy as np
-from poses import *
-from poses import _rot
-from pen import *
+from poses import N, _rot, smooth
+
+from pen import ink, lf, lift, resample
 
 
 def at(P, u, v):
@@ -451,10 +451,9 @@ def crane_marks(pad, c, acc=None, dens=1.0, only=None, skip=()):
 
     def wing(k, w):
         W = P[k]
-        ch = np.hypot(*(W[0][N // 2] - W[1][N // 2]))
         span = np.hypot(*(W[0][-1] - W[0][0]))
         pad.edge(W, 0.02, -0.02, 1.0, w=w * 1.1, slot=k, loose=0.8, lp=0.25)
-        q = r.random()
+        r.random()
         if span < 150:
             pad.along(W, 4, 0.02, 1.0, 0.1, 1.0, w=w * 0.85, slot=k)
             return
@@ -470,27 +469,14 @@ def crane_marks(pad, c, acc=None, dens=1.0, only=None, skip=()):
                 np.array([r.uniform(0.84, 1.08)]),
             )[0]
             g += [a, b] if i % 2 == 0 else [b, a]
-        if True:
-            pad.add(
-                resample(g, len(g) * 9),
-                w=w * 0.82,
-                slot=k,
-                loose=1.0,
-                speed=1.35,
-                taper=(0.05, 0.15),
-            )
-        else:
-            pad.along(
-                W,
-                int(r.integers(4, 6)),
-                0.02,
-                0.7,
-                0.15,
-                1.0,
-                w=w * 0.8,
-                slot=k,
-                loose=1.0,
-            )
+        pad.add(
+            resample(g, len(g) * 9),
+            w=w * 0.82,
+            slot=k,
+            loose=1.0,
+            speed=1.35,
+            taper=(0.05, 0.15),
+        )
         # primaries: long fingers thrown past the edge
         wr = at(W, np.array([0.55]), np.array([0.10]))[0]
         m = int(r.integers(4, 7))

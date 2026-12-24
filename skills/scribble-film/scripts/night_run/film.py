@@ -1,12 +1,16 @@
-import cv2, numpy as np
 from pathlib import Path
 
-ASSETS = Path("night-run")
-from scipy.interpolate import PchipInterpolator
 import comp
-from draw import *
-from draw import _rot
+import cv2
+import numpy as np
+from draw import MARKS, Pad, at
+from poses import N, _rot, crane_dive, crane_parts, horse_from, horse_pose, whale_parts
+from scipy.interpolate import PchipInterpolator
+
 from compositor import ink_over
+from pen import Stroke, lf, render
+
+ASSETS = Path("night-run")
 
 FPS = 60
 DUR = 16.0
@@ -184,12 +188,9 @@ def crane_at(T):
     f = ss(T, 6.95, 7.4)
     if f <= 0:
         return place(crane_parts(crane_ph(T)), CR(T))
-    a = crane_parts(crane_ph(min(T, 7.05))) if f < 0.5 else None
     d = crane_dive(1.0)
     if f < 1:
-        a = crane_parts(
-            crane_ph(T) * 0 + 0.02 if False else crane_ph(6.95) + (T - 6.95) * 0.6
-        )
+        a = crane_parts(crane_ph(6.95) + (T - 6.95) * 0.6)
         for k in a["P"]:
             a["P"][k] = a["P"][k] * (1 - f) + d["P"][k] * f
         for k in a["L"]:

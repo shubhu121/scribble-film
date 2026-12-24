@@ -4,7 +4,8 @@ A coding agent skill for drawing a film one gesture at a time. A horse takes off
 
 [![Night Run: a looping crayon drawing moving through a painted night](examples/night-run.webp)](https://github.com/shubhu121/scribble-film/releases/download/v1.0.0/night-run-share.mp4)
 
-**Night Run** · 16 seconds · 4:3 · 60 fps  
+**Night Run** · 16 seconds · 4:3 · 60 fps
+
 [Full film with sound · MP4](https://github.com/shubhu121/scribble-film/releases/download/v1.0.0/night-run-share.mp4) · [1920 × 1440 master and rebuild kit](https://github.com/shubhu121/scribble-film/releases/tag/v1.0.0)
 
 Made with [Capy.ai](https://capy.ai) and [GMI Cloud](https://www.gmicloud.ai/) by [shubhu](https://github.com/shubhu121), a [Capy Ambassador](https://capy.ai/ambassadors). Independent project, not sponsored or endorsed by either company.

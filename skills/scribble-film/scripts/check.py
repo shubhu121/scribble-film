@@ -2,9 +2,9 @@
 
 import argparse
 import json
-from pathlib import Path
-import subprocess
 import re
+import subprocess
+from pathlib import Path
 
 import cv2
 import numpy as np
@@ -93,6 +93,7 @@ def main():
     cap = cv2.VideoCapture(str(args.source))
     samples = []
     diffs = []
+    first = prev = None
     for i in range(count):
         ok, frame = cap.read()
         if not ok:

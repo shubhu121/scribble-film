@@ -1,4 +1,5 @@
-import cv2, numpy as np
+import cv2
+import numpy as np
 
 
 def ink_over(f, a):
@@ -100,11 +101,7 @@ def holds(count, fast=(), seed=8):
             else [5, 6, 6, 7, 7]
         )
         remaining = count - start
+        if remaining <= 7:
+            break
         valid = [n for n in choices if remaining - n >= 4]
-        start += (
-            int(rng.choice(valid))
-            if valid
-            else min(7, remaining)
-            if remaining <= 7
-            else 4
-        )
+        start += int(rng.choice(valid)) if valid else 4
