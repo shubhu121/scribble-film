@@ -13,7 +13,7 @@ from compositor import holds, ink_over
 from pen import render
 
 
-def compose(scene, starts):
+def compose(scene, starts, review=False):
     width, height = scene["SIZE"]
     count = scene["FRAMES"]
     previous = None
@@ -25,7 +25,20 @@ def compose(scene, starts):
         if previous != i:
             phase = (starts[i] + starts[i + 1]) / (2 * count)
             rng = np.random.default_rng([scene.get("SEED", 2027), i])
-            strokes = scene["draw"](phase, i, rng)
+            strokes = list(scene["draw"](phase, i, rng))
+            if review:
+                for stroke in strokes:
+                    if stroke is None or stroke.slot == "fx":
+                        continue
+                    radius = np.asarray(stroke.w).reshape(-1, 1) / 2
+                    if np.any(stroke.p - radius < 0) or np.any(
+                        stroke.p + radius >= (width, height)
+                    ):
+                        print(
+                            f"Check clipped ink at frame {n}, drawing {i}",
+                            file=sys.stderr,
+                        )
+                        break
             layer = render(strokes, width, height, rng)
             previous = i
         f = ink_over(scene["paint"](n / count), layer)
@@ -57,7 +70,7 @@ def main():
     )
     if not starts or starts[0] != 0 or starts[-1] >= count or any(np.diff(starts) <= 0):
         parser.error("STARTS must increase from zero to before FRAMES")
-    frame = scene.get("frame") or compose(scene, starts + [count])
+    frame = scene.get("frame") or compose(scene, starts + [count], args.poses)
     if args.frames or args.poses:
         args.output.mkdir(exist_ok=True, parents=True)
         for n in args.frames or starts:

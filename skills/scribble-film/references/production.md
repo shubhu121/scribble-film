@@ -24,4 +24,4 @@ python "$S/scripts/render.py" scene.py picture.mp4
 python "$S/scripts/check.py" picture.mp4 review.jpg
 ```
 
-These indices assume 288 frames. For a paged review of every hold: `ffmpeg -pattern_type glob -i 'poses/*.png' -vf 'scale=300:-2,tile=5x4' page-%02d.jpg`. Use an empty poses directory each time. See `scripts/night_run/film.py` for a scene implementing the optional `frame(n)` override (final RGB uint8) for custom finishing.
+These indices assume 288 frames. For a paged review of every hold: `ffmpeg -pattern_type glob -i 'poses/*.png' -vf 'scale=300:-2,tile=5x4' page-%02d.jpg`. Use an empty poses directory each time. With `draw`, `--poses` also warns when ink reaches beyond the frame. Check tails, tips and loose ribbons after overshoot, not just the control points. Give intentional flying debris `ink(..., slot="fx")` to exclude it from the warning. See `scripts/night_run/film.py` for a scene implementing the optional `frame(n)` override (final RGB uint8) for custom finishing; inspect its margins manually.

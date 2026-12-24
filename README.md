@@ -50,6 +50,21 @@ This is a short gesture test on a blank ground. To render the actual horse, cran
 3. **Run two clocks.** The pen redraws roughly ten times a second. The paint moves every frame. A single 11,264-pixel strip carries the landscape while sky, hills and gold flecks move at different speeds. [Write a scene](skills/scribble-film/references/production.md).
 4. **Close the loop.** Cut the music on its own bars. Place effects on traced contacts. Check the encoded join, not just the timeline. [Sound and review](skills/scribble-film/references/review.md).
 
+## A new scene: Sky Carp
+
+[![A cream and vermilion carp rises out of blue water, becomes a kite and dives back in](examples/sky-carp.webp)](https://github.com/shubhu121/scribble-film/releases/download/v1.0.0/sky-carp.mp4)
+
+The fish's eye becomes the kite's knot. Its fins pull into corners, and the tail keeps moving after the rest of the drawing has changed. A fresh agent made this silent **4.8-second** loop with the same pen and compositor, a [new scene module](examples/skycarp.py) and one $0.121 panorama. No video generation.
+
+[Watch the 60 fps MP4](https://github.com/shubhu121/scribble-film/releases/download/v1.0.0/sky-carp.mp4) · [Download the scene and painting](https://github.com/shubhu121/scribble-film/releases/download/v1.0.0/sky-carp-assets.zip)
+
+With the environment from the offline test:
+
+```sh
+unzip sky-carp-assets.zip -d carp
+python "$S/scripts/render.py" carp/skycarp.py sky-carp.mp4
+```
+
 ## Cost and limits
 
 The original production estimated **$7.10** in GMI jobs including rejected takes, not an invoice. A 4K panorama quoted at $0.121 on 24 December 2026. Model prices vary by settings; get a fresh estimate. Agent and machine costs are separate.
