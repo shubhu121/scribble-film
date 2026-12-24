@@ -82,6 +82,7 @@ def main():
     ap.add_argument("sheet", type=Path)
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--stop", type=int, help="exclusive frame number")
+    ap.add_argument("--poses", type=Path, help="directory from render.py --poses for this cut")
     args = ap.parse_args()
     streams = probe(args.source)
     video = next(s for s in streams if s["codec_type"] == "video")
@@ -89,6 +90,12 @@ def main():
     end = args.stop or count
     if not 0 <= args.start < end <= count:
         ap.error("Invalid range")
+    boundaries = []
+    if args.poses:
+        starts = sorted(int(p.stem) for p in args.poses.glob("*.png") if p.stem.isdigit())
+        if len(starts) < 2 or starts[0] != 0 or starts[-1] >= count:
+            ap.error("Expected numbered PNGs from render.py --poses, starting at zero")
+        boundaries = [n - 1 for n in starts[1:]]
     wanted = set(np.linspace(args.start, end - 1, min(20, end - args.start), dtype=int))
     cap = cv2.VideoCapture(str(args.source))
     samples = []
@@ -143,6 +150,9 @@ def main():
         "mean pixel change: join %.2f, ordinary median %.2f, p99 %.2f"
         % (cv2.absdiff(prev, first).mean(), np.median(diffs), np.percentile(diffs, 99))
     )
+    if boundaries:
+        steps = np.asarray(diffs)[boundaries]
+        print(f"other drawing changes: median {np.median(steps):.2f}, p99 {np.percentile(steps,99):.2f}")
     if any(s["codec_type"] == "audio" for s in streams):
         sound(args.source, float(video["duration"]))
     else:

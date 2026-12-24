@@ -65,6 +65,19 @@ unzip sky-carp-assets.zip -d carp
 python "$S/scripts/render.py" carp/skycarp.py sky-carp.mp4
 ```
 
+## Blind test: Fair Wind
+
+[![A sailboat spreads butterfly wings above a turquoise sea](examples/fair-wind.webp)](https://github.com/shubhu121/scribble-film/releases/download/v1.0.0/fair-wind.mp4)
+
+A second agent received only the skill folder. It turned two sails into wings and split the hull into the lower pair. When GMI declined the first request for insufficient balance, the agent painted sky, coast and sea locally. The result is a silent 4.8-second loop with 64 distinct drawings and **$0 in generation spend**.
+
+[Watch Fair Wind](https://github.com/shubhu121/scribble-film/releases/download/v1.0.0/fair-wind.mp4) · [Scene and three painted layers](https://github.com/shubhu121/scribble-film/releases/download/v1.0.0/fair-wind-assets.zip) · [Read the scene](examples/fair_wind.py)
+
+```sh
+unzip fair-wind-assets.zip -d wind
+python "$S/scripts/render.py" wind/scene.py fair-wind.mp4
+```
+
 ## Cost and limits
 
 The original production estimated **$7.10** in GMI jobs including rejected takes, not an invoice. A 4K panorama quoted at $0.121 on 24 December 2026. Model prices vary by settings; get a fresh estimate. Agent and machine costs are separate.
